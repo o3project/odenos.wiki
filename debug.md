@@ -17,5 +17,11 @@ Python
 Others
 ------
 - [ODENOS CLI](https://github.com/o3project/odenos/tree/develop/apps/cli) for interactive CRUD operations with ODENOS REST APIs and stress testing.
+- Uncomment "monitor" or "monitor.logging" options in etc/odenos.conf.
+- [ODENOS monitor](https://github.com/o3project/odenos/tree/develop/apps/monitor) to generate message sequence diagram.
+- [Redis CLI](http://redis.io/commands) to check pubsub-related messaging.
+- [ZooKeeper CLI](https://cwiki.apache.org/confluence/display/solr/Command+Line+Utilities) for checking statuses of remote objects (RemoteObject).
+
+
 
 
