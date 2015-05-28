@@ -8,7 +8,6 @@
  * [Rest Sample](https://github.com/o3project/odenos/tree/develop/apps/rest_sample)
  * [How to run sample apps](https://github.com/o3project/odenos/blob/develop/apps/example/README.md) (Java simple Controllers)
  * [mininet examples](https://github.com/o3project/odenos/tree/develop/apps/mininet_examples)
- * [CLI for ODENOS](https://github.com/o3project/odenos/tree/develop/apps/cli)
  * [Running ODENOS in VirtualBox](https://github.com/o3project/odenos/wiki/virtualbox)
 
 ## Misc ##
