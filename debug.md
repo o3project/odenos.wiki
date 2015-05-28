@@ -25,8 +25,8 @@ Other tools
 Tips
 ----
 - If some strange behaviors are observed, type "./odenos stop" and check if all the ODENOS processes (Linux processes) have been terminated successfully ("ls /tmp" or "ps a").
-- Check if Redis server is running.
-- Check if ZooKeeper server is running (it runs in ODENOS's JVM as an embedded data base, unless you comment out "zookeeper.embed" in "etc/odenos.conf".
+- Check if Redis server (tcp port 6380) is running.
+- Check if ZooKeeper server (tcp port 2181) is running (it runs in ODENOS's JVM as an embedded data base, unless you comment out "zookeeper.embed" in "etc/odenos.conf".
 
 
 
