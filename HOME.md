@@ -10,3 +10,6 @@
  * [mininet examples](https://github.com/o3project/odenos/tree/develop/apps/mininet_examples)
  * [CLI for ODENOS](https://github.com/o3project/odenos/tree/develop/apps/cli)
  * [Running ODENOS in VirtualBox](https://github.com/o3project/odenos/wiki/virtualbox)
+
+## Misc ##
+  * [How to debug ODENOS](https://github.com/o3project/odenos/wiki/debug)
