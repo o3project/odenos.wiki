@@ -9,11 +9,15 @@ However, ODENOS guarantees message sequence (FIFO) for messages destined for a s
 
 Message sequence guarantee
 ```
-                         FIFO incoming queue (mailbox)
-                            ---------
-[RemoteObject instance] <-- o o o o o <-- [MessageDispatcher] -- messaging bus 
-                            ---------        
-
+              FIFO incoming queue (mailbox)   FIFO incoming queue (per JVM process)
+                            ---------          ---------
+[RemoteObject instance] <-- o o o o o <------- o o o o o <------- messaging bus 
+            |               ---------          ---------
+            |                             [MessageDispatcher]
+            |                                 FIFO outgoing queue (per JVM process)
+            |                                  ---------
+            +--------------------------------> o o o o o --------> messaging bus 
+                                               ---------
 ```
 
 Synchronous/asynchronous messaging
