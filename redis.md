@@ -10,6 +10,8 @@ systemmanager        romgr1               romgr2
        --+-------------------+--------------------+--- messaging bus (Redis)
 
 ```
+It might remind you of an old central office switch's architecture for linear scalability.
+
 Note that messaging within an ODENOS process does not use Redis at all.
 
 If you want to monitor messaging, just uncomment "monitor.logging" in etc/odenos.conf:
