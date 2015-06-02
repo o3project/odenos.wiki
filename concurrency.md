@@ -8,7 +8,8 @@ However, ODENOS guarantees message sequence (FIFO) for messages destined for a s
 - Event is asynchronous
 
 Message sequence guarantee
-```                         FIFO incoming queue (mailbox)
+```
+                         FIFO incoming queue (mailbox)
                             ---------
 [RemoteObject instance] <-- o o o o o <-- [MessageDispatcher] -- messaging bus 
                             ---------        
