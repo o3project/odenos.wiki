@@ -10,7 +10,7 @@ systemmanager        romgr1               romgr2
        --+-------------------+--------------------+--- messaging bus (Redis)
 
 ```
-It might remind you of an old central office switch's architecture for linear scalability.
+It might remind you of an old central office switch's architecture for linear scalability: some tens of CPUs are connected to a messaging bus for parallel computing.
 
 Note that messaging within an ODENOS process does not use Redis at all.
 
