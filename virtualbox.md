@@ -1,6 +1,8 @@
 Running ODENOS in VirtualBox on 32bit Debian Linux
 ==================================================
 
+You can run ODENOS on a low-spec PC with a 32bit CPU and low memory capacity.
+
 Building Redis server
 ---------------------
 
@@ -35,4 +37,3 @@ $ ./configure
 $ make
 $ make install
 ```
-
