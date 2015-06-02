@@ -27,6 +27,8 @@ RemoteObject a     RemoteObject b  RemoteObject c      RemoteObject d
     |<----- RESPONSE --------|
     |                        |
 
+Note: RESPONSE received after timeout (30sec) is dropped.
+
 ```
 
 Although Actor Model is thought of as a very old technique for concurrency and linear scalability (e.g., a similar technique was used by central office switches (Telephony) some ten years ago), relatively new languages such as Scala adopted the model.
