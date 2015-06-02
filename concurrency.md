@@ -1,7 +1,32 @@
 Concurrency
 ===========
 
-ODENOS follows [Actor Model](http://en.wikipedia.org/wiki/Actor_model) for concurrency.
+ODENOS partly follows [Actor Model](http://en.wikipedia.org/wiki/Actor_model) for concurrency.
+
+However, ODENOS guarantees message sequence (FIFO) for messages destined for a same RemoteObject instance, and supports synchronous messaging:
+- Request/Response is synchronous
+- Event is asynchronous
+
+Message sequence guarantee
+```                         FIFO incoming queue (mailbox)
+                            ---------
+[RemoteObject instance] <-- o o o o o <-- [MessageDispatcher] -- messaging bus 
+                            ---------        
+
+```
+
+Synchronous/asynchronous messaging
+```
+RemoteObject a     RemoteObject b  RemoteObject c      RemoteObject d
+    |                        |       |                        |
+    |<----- EVENT -------------------|                        |
+    |                        |       |----- EVENT ----------->|
+    |------ REQUEST -------->|
+  Timer(30 sec)              |
+    |<----- RESPONSE --------|
+    |                        |
+
+```
 
 Although Actor Model is thought of as a very old technique for concurrency and linear scalability (e.g., a similar technique was used by central office switches (Telephony) some ten years ago), relatively new languages such as Scala adopted the model.
 
