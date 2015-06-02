@@ -36,7 +36,7 @@ Message sequence guarantee
                                                ---------
 ```
 
-Messaging within a same JVM process does not use the messaging bus (i.e, Redis) at all. Request breaks into the FIFO incoming queue and Request/Response is performed using the sender's thread. On the other hand, EVENT is sent to a loopback interface and put in the mailbox.
+Messaging within a same JVM process does not use the messaging bus (i.e., Redis) at all. Request breaks into the FIFO incoming queue and Request/Response is performed using the sender's thread. On the other hand, EVENT is sent to a loopback interface and put in the mailbox.
 ```
               FIFO incoming queue (mailbox)   FIFO incoming queue (per JVM process)
                             ---------          ---------
