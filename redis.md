@@ -10,7 +10,6 @@ systemmanager        romgr1               romgr2
        --+-------------------+--------------------+--- messaging bus (Redis)
 
 ```
-
 Note that messaging within an ODENOS process does not use Redis at all.
 
 If you want to monitor messaging, just uncomment "monitor.logging" in etc/odenos.conf:
@@ -20,3 +19,8 @@ monitor logging   resttranslator,systemmanager,romgr1,network1 (include object I
 
 Or use ODENOS message sequence diagram GUI. Refer to https://github.com/o3project/odenos/tree/develop/apps/monitor
 
+Redis drivers
+-------------
+ODENOS uses [Jedis](https://github.com/xetorthio/jedis) as a Java driver for Redis. Since Jedis is not thread-safe, ODENOS only uses Jedis's utility classes with thread-safe Redis APIs on top of it.
+
+For python, ODENSO uses redis-py (synchronous), but the monitor tool uses tornado-redis (asynchronous).
