@@ -6,6 +6,7 @@ ODENOS partly follows [Actor Model](http://en.wikipedia.org/wiki/Actor_model) fo
 However, ODENOS guarantees message sequence (FIFO) for messages destined for a same RemoteObject instance, and supports synchronous messaging:
 - Request/Response is synchronous
 - Event is asynchronous
+- (Synchronous EVENT is TBD)
 
 Message sequence guarantee
 ```
@@ -18,6 +19,23 @@ Message sequence guarantee
             |                                  ---------
             +--------------------------------> o o o o o --------> messaging bus 
                                                ---------
+```
+
+Messaging within a same JVM process does not use the messaging bus at all, and Request breaks into the FIFO incoming queue and Request/Response is performed using the sender's thread. On the other hand, EVENT is sent to a loopback interface and put in the mailbox.
+```
+              FIFO incoming queue (mailbox)   FIFO incoming queue (per JVM process)
+                            ---------          ---------
+[RemoteObject instance] <-- o o o o o <------- o o o o o <------- messaging bus 
+            |            ^  ---------          ---------       ^
+            |            |                [MessageDispatcher]  |
+            |            |                    FIFO outgoing queue (per JVM process)
+            |            |                     ---------       |
+            +------------|-------------------> o o o o o ------|-> messaging bus         
+                         |                     ---------       |
+                  Request/Response                             |
+                         |                                     |
+[RemoteObject instance]<-+                                     |
+[RemoteObject instance]--- Event ------------------------------+
 ```
 
 Synchronous/asynchronous messaging
