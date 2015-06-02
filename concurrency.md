@@ -8,6 +8,21 @@ However, ODENOS guarantees message sequence (FIFO) for messages destined for a s
 - Event is asynchronous
 - (Synchronous Event is TBD)
 
+Synchronous/asynchronous messaging
+```
+RemoteObject a     RemoteObject b  RemoteObject c      RemoteObject d
+    |                        |       |                        |
+    |<----- EVENT -------------------|                        |
+    |                        |       |----- EVENT ----------->|
+    |------ REQUEST -------->|
+  Timer(30 sec)              |
+    |<----- RESPONSE --------|
+    |                        |
+
+Note: RESPONSE received after timeout (30sec) is dropped.
+
+```
+
 Message sequence guarantee
 ```
               FIFO incoming queue (mailbox)   FIFO incoming queue (per JVM process)
@@ -36,21 +51,6 @@ Messaging within a same JVM process does not use the messaging bus (i.e, Redis) 
                          |                                     |
 [RemoteObject instance]<-+                                     |
 [RemoteObject instance]--- Event ------------------------------+
-```
-
-Synchronous/asynchronous messaging
-```
-RemoteObject a     RemoteObject b  RemoteObject c      RemoteObject d
-    |                        |       |                        |
-    |<----- EVENT -------------------|                        |
-    |                        |       |----- EVENT ----------->|
-    |------ REQUEST -------->|
-  Timer(30 sec)              |
-    |<----- RESPONSE --------|
-    |                        |
-
-Note: RESPONSE received after timeout (30sec) is dropped.
-
 ```
 
 Although Actor Model is thought of as a very old technique for concurrency and linear scalability (e.g., a similar technique was used by central office switches (Telephony) some ten years ago), relatively new languages such as Scala adopted the model.
