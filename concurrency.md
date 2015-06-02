@@ -23,6 +23,8 @@ Note: RESPONSE received after timeout (30sec) is dropped.
 
 ```
 
+ODENOS assigns virtually a single thread to each actor (an instance of ODENOS RemoteObject class), and ODENOS's MessagaDispatcher put a mail in a mailbox for each actor.
+
 Message sequence guarantee
 ```
               FIFO incoming queue (mailbox)   FIFO incoming queue (per JVM process)
@@ -56,8 +58,4 @@ Messaging within a same JVM process does not use the messaging bus (i.e., Redis)
 Although Actor Model is thought of as a very old technique for concurrency and linear scalability (e.g., a similar technique was used by central office switches (Telephony) some ten years ago), relatively new languages such as Scala adopted the model.
 
 Since ODENOS supports multi-languages (Java, Python, Ruby...), is uses Redis as a messaging bus and ODENOS-original Actor Model implementation.
-
-ODENOS assigns virtually a single thread to each actor (an instance of ODENOS RemoteObject class), and ODENOS's MessagaDispatcher put a mail in a mailbox for each actor.
-
-Running ODENOS on cloud is an interesting idea in a sense that you may add actors on demand to deal with bursty load.
 
