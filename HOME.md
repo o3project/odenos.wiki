@@ -10,6 +10,7 @@
  * [mininet examples](https://github.com/o3project/odenos/tree/develop/apps/mininet_examples)
 
 ## Misc ##
+ * [Concurrency](https://github.com/o3project/odenos/wiki/concurrency)
  * [Use of Redis](https://github.com/o3project/odenos/wiki/redis)
  * [Use of ZooKeeper](https://github.com/o3project/odenos/wiki/zookeeper)
  * [Running ODENOS in VirtualBox](https://github.com/o3project/odenos/wiki/virtualbox)
