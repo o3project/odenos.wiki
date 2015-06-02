@@ -1,7 +1,7 @@
 Use of ZooKeeper
 ================
 
-ZooKeeper is used for distributed objects coordination.
+[ZooKeeper](https://zookeeper.apache.org/) is used for distributed objects coordination.
 
 For example:
 - component managers need to wait for the system manager to be up at start up -- global locking.
