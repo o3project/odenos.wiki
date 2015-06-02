@@ -8,6 +8,10 @@ For example:
 - The system manager needs to monitor component managers for alive monitoring -- pubsub.
 - While a component manager is restarting and resuming its in-memory state, the system manager and the other component managers need to wait for the restart process to complete -- global locking.
 
+ZooKeeper server is embedded in a ODENOS's core process (systemmanager and resttranslater).
+
+If you have already installed Zookeeper to run it as standalone (not embedded in ODENOS), comment out "zookeeper.embed" in etc/odenos.conf
+
 For a debugging purpose, zkCli is useful.
 
 $ apt-get install zookeeper
