@@ -6,7 +6,7 @@ ODENOS partly follows [Actor Model](http://en.wikipedia.org/wiki/Actor_model) fo
 However, ODENOS guarantees message sequence (FIFO) for messages destined for a same RemoteObject instance, and supports synchronous messaging:
 - Request/Response is synchronous
 - Event is asynchronous
-- (Synchronous EVENT is TBD)
+- (Synchronous Event is TBD)
 
 Message sequence guarantee
 ```
