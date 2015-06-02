@@ -23,4 +23,4 @@ Redis drivers
 -------------
 ODENOS uses [Jedis](https://github.com/xetorthio/jedis) as a Java driver for Redis. Since Jedis is not thread-safe, ODENOS only uses Jedis's utility classes with thread-safe Redis APIs on top of it.
 
-For python, ODENSO uses redis-py (synchronous), but the monitor tool uses tornado-redis (asynchronous).
+For python, ODENOS uses redis-py (synchronous), but the monitor tool uses tornado-redis (asynchronous).
