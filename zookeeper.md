@@ -39,3 +39,5 @@ ephemeralOwner = 0x14db427b8fd0003
 dataLength = 0
 numChildren = 0
 ```
+
+For more info about ZooKeeper, refer to http://shop.oreilly.com/product/0636920028901.do
