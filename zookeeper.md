@@ -40,4 +40,6 @@ dataLength = 0
 numChildren = 0
 ```
 
-For more info about ZooKeeper, refer to http://shop.oreilly.com/product/0636920028901.do
+For more info about ZooKeeper, refer to
+- https://www.usenix.org/legacy/event/usenix10/tech/full_papers/Hunt.pdf
+- http://shop.oreilly.com/product/0636920028901.do
