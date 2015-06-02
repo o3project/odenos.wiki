@@ -6,6 +6,7 @@ Use of ZooKeeper
 For example:
 - component managers need to wait for the system manager to be up at start up -- global locking.
 - The system manager needs to monitor component managers for alive monitoring -- pubsub.
+- The system manager should not accept REST request for a component manager (or an instance of RemoteObject) if it is not alive.
 - While a component manager is restarting and resuming its in-memory state, the system manager and the other component managers need to wait for the restart process to complete -- global locking.
 
 ZooKeeper server is embedded in a ODENOS's core process (systemmanager and resttranslater).
