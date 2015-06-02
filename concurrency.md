@@ -9,3 +9,5 @@ Since ODENOS support multi-languages (Java, Python, Ruby...), ODENOS uses Redis 
 
 ODENOS assigns virtually a single thread to each actor (an instance of ODENOS RemoteObject class), and ODENOS's MessagaDispatcher put a mail in a mailbox for each actor.
 
+Running ODENOS on cloud is an interesting idea in a sense that you may add actors on demand to deal with bursty load.
+
