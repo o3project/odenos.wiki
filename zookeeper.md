@@ -10,7 +10,7 @@ For example:
 
 ZooKeeper server is embedded in a ODENOS's core process (systemmanager and resttranslater).
 
-If you have already installed Zookeeper to run it as standalone (not embedded in ODENOS), comment out "zookeeper.embed" in etc/odenos.conf
+If you decide to run Zookeeper as standalone (not embedded in ODENOS), comment out "zookeeper.embed" in etc/odenos.conf. Running it as standalone is a better choice for high-availability.
 
 For a debugging purpose, zkCli is useful.
 
