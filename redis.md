@@ -27,8 +27,8 @@ ODENOS uses [Jedis](https://github.com/xetorthio/jedis) as a Java driver for Red
 
 For python, ODENOS uses redis-py (synchronous), but the monitor tool uses tornado-redis (asynchronous).
 
-Replacing Redis with another messaging server
+Replacing Redis with another messaging system
 ---------------------------------------------
-You may replace Redis with another messaging server such as AMQP, if you want more reliability for messaging.
+You may replace Redis with another messaging system such as AMQP, if you want more reliability for messaging.
 
 Refer to [IPubSubDriver.java](https://github.com/o3project/odenos/blob/develop/src/main/java/org/o3project/odenos/remoteobject/messagingclient/IPubSubDriver.java)
