@@ -17,5 +17,5 @@
  * [How to debug ODENOS](https://github.com/o3project/odenos/wiki/debug)
 
 ## Hands-On ##
- * [ODENOS Hand-On Jul.2015](ttps://github.com/o3project/odenos/wiki/handon/ODENOS-handson.pdf)
+ * [ODENOS Hand-On Jul.2015](https://github.com/o3project/odenos/wiki/handson/ODENOS-handson.pdf)
 
