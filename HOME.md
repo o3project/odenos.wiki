@@ -15,3 +15,7 @@
  * [Use of ZooKeeper](https://github.com/o3project/odenos/wiki/zookeeper)
  * [Running ODENOS in VirtualBox](https://github.com/o3project/odenos/wiki/virtualbox)
  * [How to debug ODENOS](https://github.com/o3project/odenos/wiki/debug)
+
+## Hands-On ##
+ * [ODENOS Hand-On Jul.2015](ttps://github.com/o3project/odenos/wiki/handon/ODENOS-handson.pdf)
+
