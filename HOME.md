@@ -13,7 +13,7 @@
  * [Concurrency](https://github.com/o3project/odenos/wiki/concurrency)
  * [Use of Redis](https://github.com/o3project/odenos/wiki/redis)
  * [Use of ZooKeeper](https://github.com/o3project/odenos/wiki/zookeeper)
- * [Logging with Cassandra](https://github.com/o3project/odenos/wiki/cassandra)
+ * [Logging with Cassandra](https://github.com/o3project/odenos/tree/develop/apps/cassandra)
  * [Running ODENOS in VirtualBox](https://github.com/o3project/odenos/wiki/virtualbox)
  * [How to debug ODENOS](https://github.com/o3project/odenos/wiki/debug)
 
