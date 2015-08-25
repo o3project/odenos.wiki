@@ -1,5 +1,14 @@
-Use of ZooKeeper
-================
+#ODENOS management with ZooKeeper
+
+## znode tree for ODENOS management
+
+```
+/ ----+---- system_manager / [systemmanager]
+      |
+      +---- component_managers / [romgr1, romgr2, ...]
+```
+
+## Why ZooKeeper?
 
 [ZooKeeper](https://zookeeper.apache.org/) is used for distributed objects coordination.
 
