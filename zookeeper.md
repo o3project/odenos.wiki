@@ -8,6 +8,8 @@
       +---- component_managers / [romgr1, romgr2, ...]
 ```
 
+When starting ODENOS, component managers (i.e., romgr1 and romgr2 in the example above) wait until the system manager has been started.
+
 ## Why ZooKeeper?
 
 [ZooKeeper](https://zookeeper.apache.org/) is used for distributed objects coordination.
