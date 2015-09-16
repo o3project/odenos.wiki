@@ -6,6 +6,8 @@
 / ----+---- system_manager / [systemmanager]
       |
       +---- component_managers / [romgr1, romgr2, ...]
+      |
+      +---- components / [romgr1:network0, romgr1:lsw, ...]
 ```
 
 When starting ODENOS, component managers (i.e., romgr1 and romgr2 in the example above) wait until the system manager has been started.
