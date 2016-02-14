@@ -19,4 +19,4 @@
 
 ## Hands-On ##
  * [ODENOS Hand-On](https://github.com/o3project/odenos/wiki/handson/ODENOS-handson.pdf)
- * [ODENOS Hands-On for ASN)(https://github.com/o3project/odenos/wiki/handson/ODENOS-handson-asn.pdf)
+ * [ODENOS Hands-On for ASN](https://github.com/o3project/odenos/wiki/handson/asn)
