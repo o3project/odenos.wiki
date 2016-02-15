@@ -1,4 +1,4 @@
-* [Hands-on material pdf](https://github.com/o3project/odenos/wiki/handson/ODENOS-handson-ASN.pdf)
+* [Hands-on material pdf](https://github.com/o3project/odenos/wiki/handson/ODENOS-Handson-ASN.pdf)
 
 ##Exercise1.To run a learning switch example
 ```bash
