@@ -1,3 +1,4 @@
+* [ODENOS Hand-On PDF](https://github.com/o3project/odenos/wiki/handson/ODENOS-handson-ASN.pdf)
 
 ## Setup guide
 
