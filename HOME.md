@@ -10,7 +10,7 @@
  * [mininet examples](https://github.com/o3project/odenos/tree/develop/apps/mininet_examples)
 
 ## Developer guide ##
- * [Guide to creating logic components and drivers](https://github.com/o3project/odenos/wiki/LogicComponent・Driver作成ガイドライン)
+ * [Guide to creating logic components and drivers](https://github.com/o3project/odenos/wiki/LogicComponent・Driver作成ガイドライン) (written in Japanese)
 
 ## Misc ##
  * [Concurrency](https://github.com/o3project/odenos/wiki/concurrency)
