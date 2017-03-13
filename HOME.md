@@ -9,6 +9,9 @@
  * [How to run sample apps](https://github.com/o3project/odenos/blob/develop/apps/example/README.md) (Java simple Controllers)
  * [mininet examples](https://github.com/o3project/odenos/tree/develop/apps/mininet_examples)
 
+## Developer guide ##
+ * [Guide to creating logic components and drivers](https://github.com/o3project/odenos/wiki/development)
+
 ## Misc ##
  * [Concurrency](https://github.com/o3project/odenos/wiki/concurrency)
  * [Use of Redis](https://github.com/o3project/odenos/wiki/redis)
