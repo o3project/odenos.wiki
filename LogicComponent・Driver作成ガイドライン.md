@@ -22,10 +22,10 @@ ODENOSを拡張して新たなLogicComponent,Driverを実装する人向けの�
  * 7. conversion機能の活用
  * 7.1. [conversionTableの設定](#conversionTable)
  * 7.2. [Event method override](#Event2)
- * 8. Request Event作成
+ * 8. [Request Event作成](#request)
 
 ----
-# <a name="project">project構成</a>
+# <a name="project">1. project構成</a>
 
 ディレクトリ構成を下記のように変更 (主要なディレクトリ、ファイルのみ記載)
 
@@ -67,7 +67,8 @@ ODENOSを拡張して新たなLogicComponent,Driverを実装する人向けの�
   ./odenos restart で再起動になります。
 </pre>
 
-  * ./etc/odenos.conf に起動するコンポーネントマネージャを記載してください。
+ * ./etc/odenos.conf に起動するコンポーネントマネージャを記載してください。
+
 <pre>
   [odenos.confの初期情報]
   PROCESS romgr1,java,apps/java/sample_components/target/classes
@@ -82,12 +83,13 @@ ODENOSを拡張して新たなLogicComponent,Driverを実装する人向けの�
 
 
 ----
-# <a name="packege">apps開発時のディレクトリ構成例</a>
+# <a name="packege">2. apps開発時のディレクトリ構成例</a>
 
-  apps 配下に作成ソフトウェアを格納する。
-  作成ソフトウェアは、odenos/lib配下のファイルをimportし使用する。(classpathに指定)
-  ※odenosはetc(configファイル)以外は基本的に変更することはない。
+apps 配下に作成ソフトウェアを格納する。
+作成ソフトウェアは、odenos/lib配下のファイルをimportし使用する。(classpathに指定)
+※odenosはetc(configファイル)以外は基本的に変更することはない。
 
+<pre>
   |-- apps/
       +-- Project-A/
            +--- run_splict  実行スプリクト.コンポーネント生成/connectionなど
@@ -99,18 +101,18 @@ ODENOSを拡張して新たなLogicComponent,Driverを実装する人向けの�
            |                                +------ XXXXDriver.java
            |                                +------ YYYYDriver.java
            +--- target/classes  -- classファイル格納
-
+</pre>
 
 ----
-# <a name="baseclass">BaseClassの決定</a>
+# <a name="baseclass">3. BaseClassの決定</a>
 
 Driver : Driver.classを継承して実装する。(参考：DummyDriver)    
 LogicComponent : Logic classを継承して実装する。(参考：Aggregator)   
 
 ----
-# <a name="connection">connectionの実装ガイドライン</a>
+# <a name="connection">4. connectionの実装ガイドライン</a>
 
-* Conponent/Driverと"Network"のconnection 変化時(*)の処理を記載する.
+Conponent/Driverと"Network"のconnection 変化時(*)の処理を記載する.
  
 (*)POST/PUT/DELETE \<base_uri>/connections が実施されたとき.
 
@@ -132,14 +134,12 @@ onConnectionChangedAdded     | Connectionが追加されたとき
 onConnectionChangedUpdate    | Connectionが更新されたとき
 onConnectionChangedDelete    | Connectionが削除されたとき 
 
-本メソッドでは, connection時に実施する処理を記載する.    
-通常は,下記[Event subscription](#subscription)処理を記載するこを想定している.    
-自Componentにてoverrideして実装すること.    
+本メソッドでは, connection時に実施する処理を記載する.
+通常は,下記[Event subscription](#subscription)処理を記載するこを想定している.
+自Componentにてoverrideして実装すること.
 
-    
 ----
-
-# <a name="subscription">Event subscriptionの設定ガイドライン</a>
+# <a name="subscription">5. Event subscriptionの設定ガイドライン</a>
 
 Event subscriptionでは、受信するイベントを登録します。    
 netwrokからの通知が必要なイベントを登録します。
@@ -170,12 +170,12 @@ applyEventSubscription  | 登録したイベントを実際にeventManagerに反
 (*)後述のconversionTable機能を使用する場合は、こで指定したattributesが更新対象となる,Driver開発などconversionTable機能を使用しない場合はnullを指定。
 
 ----
-# <a name="event">Eventの実装ガイドライン</a>
+# <a name="event">6. Eventの実装ガイドライン</a>
 
-　networkのtopology,flow,packetが更新されると、イベントが通知される。
-  処理が必要なメソッドをoverrideして処理を記述すること。
+networkのtopology,flow,packetが更新されると、イベントが通知される。
+処理が必要なメソッドをoverrideして処理を記述すること。
 
-* Topology
+## Topology
 
           |  add method      |  upadate     | delete 
 ----------|------------------|--------------|------------- 
@@ -186,21 +186,24 @@ Flow      | onFlowAdded      | onFlowUpdate | onFlowDelete
 InPacket  | onInPacketadded  | -            | -
 OutPacket | onOutPacketadded | -            | -
 
- 後述のconversionTable機能を使用する場合は、overrideするメソッドが追加されるのでそちらも参照すること。
+後述のconversionTable機能を使用する場合は、overrideするメソッドが追加されるのでそちらも参照すること。
 
 ----
+# 7. conversion機能の活用
 
+## <a name="conversionTable">7.1 conversionTableの設定ガイドライン</a>
 
-# <a name="conversionTable">conversionTableの設定ガイドライン</a>
-
-conversionTableにtopology,flow関連を登録しておくと,
+conversionTableにtopology,flow関連を登録しておくと, 
 network間のtopology,flowの更新をベースクラスのLogic内でルールに従って自動で行う。
 (前述のConversion メソッドによって動作する)
 
 Slicer,Fedeletorなどで、network間でのtopology,flowの更新処理の実装を軽減するための機能である。
+
 複数のNetworkと接続がないComponentでは本機能の効果は無い.(Driver、LerningSwitchなど..)
 
+<pre>
   [network1] ---  [LogicConponent] --- [network2]    
+</pre>
 
 onConnectionChangedAddedにて、network間の関連付けを行う。
 上記、[network1] と [network2] が関連付けられると、一方networkでtopology,flowに変化があった時に
@@ -233,21 +236,18 @@ delEntryFlow                 | Ｆｌｏｗの関連付けを削除             
 該当メソッドをoverrideする場合は本処理も合わせて実装する必要がある。
 
 ----
-# <a name="Event2">conversionTableの設定時のEventの実装ガイドライン</a>
+## <a name="Event2">7.2 conversionTableの設定時のEventの実装ガイドライン</a>
 
-## Event処理の流れ（Nodeの例）
+### Event処理の流れ（Nodeの例）
 
-----
-  
+<pre>
     Event発生(NodeChanged イベント発行) [Network]
      +--> [Subscribe]している[LogicComponent]    
                +---> onNodeAdded   <--------------------------- ①overrideしてイベント処理を記述
                        |onNodeAddedPre  | <--- 前処理 <--- ②overrideしてイベント処理を記述
                        | Conversion     | <--- ConversionTableに従って動作(class Logic内で処理)
                        |onNodeAddedPost | <--- 後処理 <--- ③overrideしてイベント処理を記述
-  
-
-----
+</pre>
 
 上記メソッドをオーバライドしないと、conversionTableで記載した関連性でオブジェクトの更新をlogic内で行う。
 Nodeの追加、更新、削除がlogicのConversion()によって行われる。
@@ -256,15 +256,12 @@ Nodeの追加、更新、削除がlogicのConversion()によって行われる�
  * ②onNodeAddedPre処理にてフィルタリングが可能（伝搬したくないイベントをこの処理で落とす）本メソッドをoverrideして"false"を返すと以降の処理を行わない。
  * ③onNodeAddedPostにて後処理を実施。Conversionのrequestに対するResponseがパラメータrespListに格納されている。Responseをチェックしてエラー処理などを行う。
 
-  
 Tips:
 意図的にイベントを落としたいときは、onNodeAddedPreで"False"を返すように実装する。
 単純なコピーではなく、LogicComponent特有の処理を行う場合は、onNodeAddedをオーバライドすること（その場合は、onNodeAddedPreはコールされない）
 Conversion後に処理を行いたい場合は、onNodeAddedPostをオーバライドすること。
 引数 respListにResponseコードが格納されている。
 （エラーチェックなどに使われることを想定）
-
-
 
 * Topology
 
@@ -278,8 +275,7 @@ Conversion後に処理を行いたい場合は、onNodeAddedPostをオーバラ�
 *onInPacket,onOutPacketはaddedのみ
 
 ----
-
-# Requestの実装ガイドライン
+# <a name="request">Requestの実装ガイドライン</a>
 
 Conponent/Driverに独自のREST IFを追加する場合の実装方法です。
 
@@ -296,6 +292,7 @@ Conponent/Driverに独自のREST IFを追加する場合の実装方法です。
  * ③createParserメソッドにRequest処理を記載する。    
 　　１．２．３．について必要分記載する。
 
+<pre>
         private RequestParser<IActionCallback> createParser() {
           return new RequestParser<IActionCallback>() { {
             addRule(Method.GET, 　<---１． Actinの指定(GET,POST,PUT,DELETE)
@@ -310,8 +307,7 @@ Conponent/Driverに独自のREST IFを追加する場合の実装方法です。
                    });
             }};
         }
-    
-
+</pre>    
 
  * ④ onRequestメソッドをoverrideする。    
 　　③のメソッドをコールする
