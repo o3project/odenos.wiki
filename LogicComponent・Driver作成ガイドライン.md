@@ -23,14 +23,14 @@ ODENOSを拡張して新たなLogicComponent,Driverを実装する人向けの�
  * 7.1. [conversionTableの設定](#conversionTable)
  * 7.2. [Event method override](#Event2)
  * 8. Request Event作成
-     
 
 ----
 # <a name="project">project構成</a>
 
   ディレクトリ構成を下記のように変更
  (主要なディレクトリ、ファイルのみ記載)
- ---------------------------------
+---------------------------------
+<BR>
  odenos/
   |
   +-- odenos -- 起動スプリクト
@@ -55,8 +55,8 @@ ODENOSを拡張して新たなLogicComponent,Driverを実装する人向けの�
   |
   |-- var/
         +-- log  -- log格納
-
- ---------------------------------
+</BR>
+---------------------------------
 
  * build方法の変更
   mvnコマンドにてbuild(doc/QUICKSTART.md参照)
