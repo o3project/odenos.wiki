@@ -1,7 +1,4 @@
-### LogicComponent/Driver作成ガイドライン
-
-----
-#### overview
+# overview
 
 本ドキュメントはODENOSの基本的な動作について理解しており、
 ODENOSを拡張して新たなLogicComponent,Driverを実装する人向けのガイドラインである.    
@@ -14,7 +11,7 @@ ODENOSを拡張して新たなLogicComponent,Driverを実装する人向けの�
 言語はjavaを例に説明する.    
 
 ----
-#### Index
+# Index
     
  * 1. [project構成](#project)
  * 2. [apps開発時のディレクトリ構成例](#packege)
@@ -29,7 +26,7 @@ ODENOSを拡張して新たなLogicComponent,Driverを実装する人向けの�
      
 
 ----
-#### <a name="project">project構成</a>
+# <a name="project">project構成</a>
 
   ディレクトリ構成を下記のように変更
  (主要なディレクトリ、ファイルのみ記載)
@@ -85,7 +82,7 @@ ODENOSを拡張して新たなLogicComponent,Driverを実装する人向けの�
 
 
 ----
-#### <a name="packege">apps開発時のディレクトリ構成例</a>
+# <a name="packege">apps開発時のディレクトリ構成例</a>
 
   apps 配下に作成ソフトウェアを格納する。
   作成ソフトウェアは、odenos/lib配下のファイルをimportし使用する。(classpathに指定)
@@ -105,13 +102,13 @@ ODENOSを拡張して新たなLogicComponent,Driverを実装する人向けの�
 
 
 ----
-#### <a name="baseclass">BaseClassの決定</a>
+# <a name="baseclass">BaseClassの決定</a>
 
 Driver : Driver.classを継承して実装する。(参考：DummyDriver)    
 LogicComponent : Logic classを継承して実装する。(参考：Aggregator)   
 
 ----
-#### <a name="connection">connectionの実装ガイドライン</a>
+# <a name="connection">connectionの実装ガイドライン</a>
 
 * Conponent/Driverと"Network"のconnection 変化時(*)の処理を記載する.
  
@@ -142,12 +139,12 @@ onConnectionChangedDelete    | Connectionが削除されたとき
     
 ----
 
-#### <a name="subscription">Event subscriptionの設定ガイドライン</a>
+# <a name="subscription">Event subscriptionの設定ガイドライン</a>
 
 Event subscriptionでは、受信するイベントを登録します。    
 netwrokからの通知が必要なイベントを登録します。
 
-##### networkのイベント一覧
+## networkのイベント一覧
 
 event            | Note
 -----------------|------------------------------ 
@@ -158,7 +155,7 @@ FLOW_CHANGED     | "FlowChanged"
 IN_PACKET_ADDED  | "InPacketAdded"
 OUT_PACKET_ADDED | "OutPacketAdded"
 
-##### subscription method
+## subscription method
 
 method                       | Note
 ---------------------|---------------
@@ -173,7 +170,7 @@ applyEventSubscription  | 登録したイベントを実際にeventManagerに反
 (*)後述のconversionTable機能を使用する場合は、こで指定したattributesが更新対象となる,Driver開発などconversionTable機能を使用しない場合はnullを指定。
 
 ----
-#### <a name="event">Eventの実装ガイドライン</a>
+# <a name="event">Eventの実装ガイドライン</a>
 
 　networkのtopology,flow,packetが更新されると、イベントが通知される。
   処理が必要なメソッドをoverrideして処理を記述すること。
@@ -194,7 +191,7 @@ OutPacket | onOutPacketadded | -            | -
 ----
 
 
-#### <a name="conversionTable">conversionTableの設定ガイドライン</a>
+# <a name="conversionTable">conversionTableの設定ガイドライン</a>
 
 conversionTableにtopology,flow関連を登録しておくと,
 network間のtopology,flowの更新をベースクラスのLogic内でルールに従って自動で行う。
@@ -236,9 +233,9 @@ delEntryFlow                 | Ｆｌｏｗの関連付けを削除             
 該当メソッドをoverrideする場合は本処理も合わせて実装する必要がある。
 
 ----
-#### <a name="Event2">conversionTableの設定時のEventの実装ガイドライン</a>
+# <a name="Event2">conversionTableの設定時のEventの実装ガイドライン</a>
 
-##### Event処理の流れ（Nodeの例）
+## Event処理の流れ（Nodeの例）
 
 ----
   
@@ -282,7 +279,7 @@ Conversion後に処理を行いたい場合は、onNodeAddedPostをオーバラ�
 
 ----
 
-#### Requestの実装ガイドライン
+# Requestの実装ガイドライン
 
 Conponent/Driverに独自のREST IFを追加する場合の実装方法です。
 
