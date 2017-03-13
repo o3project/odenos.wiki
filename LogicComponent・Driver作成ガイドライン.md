@@ -243,74 +243,80 @@ delEntryFlow                 | Ｆｌｏｗの関連付けを削除             
 <pre>
     Event発生(NodeChanged イベント発行) [Network]
      +--> [Subscribe]している[LogicComponent]    
-               +---> onNodeAdded   <--------------------------- ①overrideしてイベント処理を記述
-                       |onNodeAddedPre  | <--- 前処理 <--- ②overrideしてイベント処理を記述
-                       | Conversion     | <--- ConversionTableに従って動作(class Logic内で処理)
-                       |onNodeAddedPost | <--- 後処理 <--- ③overrideしてイベント処理を記述
+               +---> onNodeAdded          ← (1)overrideしてイベント処理を記述
+                       |onNodeAddedPre  | ← 前処理  ←  (2)overrideしてイベント処理を記述
+                       | Conversion     | ← ConversionTableに従って動作(class Logic内で処理)
+                       |onNodeAddedPost | ← 後処理  ←  (3)overrideしてイベント処理を記述
 </pre>
 
 上記メソッドをオーバライドしないと、conversionTableで記載した関連性でオブジェクトの更新をlogic内で行う。
 Nodeの追加、更新、削除がlogicのConversion()によって行われる。
 
- * ①onNodeAdded : イベント処理を全て記述する場合は本メソッドをoverrideする。    
- * ②onNodeAddedPre処理にてフィルタリングが可能（伝搬したくないイベントをこの処理で落とす）本メソッドをoverrideして"false"を返すと以降の処理を行わない。
- * ③onNodeAddedPostにて後処理を実施。Conversionのrequestに対するResponseがパラメータrespListに格納されている。Responseをチェックしてエラー処理などを行う。
+(1) onNodeAdded : イベント処理を全て記述する場合は本メソッドをoverrideする。    
 
-Tips:
-意図的にイベントを落としたいときは、onNodeAddedPreで"False"を返すように実装する。
-単純なコピーではなく、LogicComponent特有の処理を行う場合は、onNodeAddedをオーバライドすること（その場合は、onNodeAddedPreはコールされない）
-Conversion後に処理を行いたい場合は、onNodeAddedPostをオーバライドすること。
-引数 respListにResponseコードが格納されている。
-（エラーチェックなどに使われることを想定）
+(2) onNodeAddedPre処理にてフィルタリングが可能（伝搬したくないイベントをこの処理で落とす）本メソッドをoverrideして"false"を返すと以降の処理を行わない。
+
+(3) onNodeAddedPostにて後処理を実施。Conversionのrequestに対するResponseがパラメータrespListに格納されている。Responseをチェックしてエラー処理などを行う。
+
+> Tips:
+> 意図的にイベントを落としたいときは、onNodeAddedPreで"False"を返すように実装する。
+> 単純なコピーではなく、LogicComponent特有の処理を行う場合は、onNodeAddedをオーバライドすること（その場合は、onNodeAddedPreはコールされない）
+> Conversion後に処理を行いたい場合は、onNodeAddedPostをオーバライドすること。
+> 引数 respListにResponseコードが格納されている。
+> （エラーチェックなどに使われることを想定）
 
 * Topology
 
-   |  add method    |  upadate         | delete 
----|----------------|------------------|------------------- 
-① | onNodeAdded    | onNodeUpdate     | onNodeDelete
-② | onNodeAddedPre | onNodeUpdatePre  | onNodeDeletePre
-③ | onNodeAddedPost| onNodeUpdatePost | onNodeDeletePost
+    |  add method    |  upadate         | delete 
+----|----------------|------------------|------------------- 
+(1) | onNodeAdded    | onNodeUpdate     | onNodeDelete
+(2) | onNodeAddedPre | onNodeUpdatePre  | onNodeDeletePre
+(3) | onNodeAddedPost| onNodeUpdatePost | onNodeDeletePost
 
 *Port,Link,Flowも相当のメソッドあり
 *onInPacket,onOutPacketはaddedのみ
 
 ----
-# <a name="request">Requestの実装ガイドライン</a>
+# <a name="request">8. Requestの実装ガイドライン</a>
 
 Conponent/Driverに独自のREST IFを追加する場合の実装方法です。
 
 具体的な実装はAggregator,LearningSwitchなどを参照してください。
 
-<必要な処理>    
+## 必要な処理
 
- * ①クラス変数として 下記parserを定義  
+ (1)クラス変数として 下記parserを定義  
+<pre>
    protected final RequestParser<IActionCallback> parser;    
+</pre>
 
- * ②コンストラクタにてparserを初期化    
-        parser = createParser();   
-    
- * ③createParserメソッドにRequest処理を記載する。    
-　　１．２．３．について必要分記載する。
+ (2) コンストラクタにてparserを初期化
+<pre>
+    parser = createParser();   
+</pre>
+
+ (3) createParserメソッドにRequest処理を記載する。    
+　  1. 2. 3. について必要分記載する。
 
 <pre>
         private RequestParser<IActionCallback> createParser() {
           return new RequestParser<IActionCallback>() { {
-            addRule(Method.GET, 　<---１． Actinの指定(GET,POST,PUT,DELETE)
-                    "fdb",        <---２． pathの指定 
+            addRule(Method.GET, 　      ← 1. Actinの指定(GET,POST,PUT,DELETE)
+                    "fdb",              ← 2. pathの指定 
                     new IActionCallback() {    
                     @Override    
                     public Response process(
                       final RequestParser<IActionCallback>.
                       ParsedRequest parsed) throws Exception {
-                        return getFdb(); <---３． 実処理を行うメソッドの記述
+                        return getFdb(); ← 3. 実処理を行うメソッドの記述
                       }
                    });
             }};
         }
 </pre>    
 
- * ④ onRequestメソッドをoverrideする。    
-　　③のメソッドをコールする
+ (4) onRequestメソッドをoverrideする。    
+　　(3) のメソッドをコールする
 
 ----
 
